@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<!-- ── SEO Meta Tags ── -->
+<title>TechAura.ai — Daily AI Art, Insights & Tools</title>
+<meta name="description" content="TechAura.ai — Your #1 source for daily AI art, insights, tools, and news. AI Influencer | Digital Creator | Explore the future of artificial intelligence."/>
+<meta name="keywords" content="AI art, AI tools, artificial intelligence, AI insights, Midjourney, ChatGPT, AI creator, digital art, AI influencer, TechAura"/>
+<meta name="author" content="TechAura.ai"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://techaura.ai"/>
+
+<!-- ── Open Graph (Social Sharing) ── -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="TechAura.ai — Daily AI Art, Insights & Tools"/>
+<meta property="og:description" content="Your #1 source for daily AI art, insights, and tools. AI Influencer | Digital Creator."/>
+<meta property="og:image" content="https://picsum.photos/seed/techaura/1200/630"/>
+<meta property="og:url" content="https://techaura.ai"/>
+<meta property="og:site_name" content="TechAura.ai"/>
+
+<!-- ── Twitter Card ── -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@techauraaai"/>
+<meta name="twitter:title" content="TechAura.ai — Daily AI Art, Insights & Tools"/>
+<meta name="twitter:description" content="Your #1 source for daily AI art, insights, and tools."/>
+<meta name="twitter:image" content="https://picsum.photos/seed/techaura/1200/630"/>
+
+<!-- ── Pinterest ── -->
+<meta name="pinterest-rich-pin" content="true"/>
+<meta name="p:domain_verify" content="techaura-verify-code"/>
+
+<!-- ── Schema.org ── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "TechAura.ai",
+  "url": "https://techaura.ai",
+  "description": "Daily AI Art, Insights & Tools by TechAura.ai",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://techaura.ai/?search={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<!-- ── Fonts ── -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     LOADER
+══════════════════════════════ -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">TECH<span>AURA</span><em>.ai</em></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-text">Initializing AI systems...</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     NAVBAR
+══════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a class="nav-logo" href="#" data-page="home">
+      TECH<span>AURA</span><em>.ai</em>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+      <li><a href="#" data-page="gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#" data-page="blog" class="nav-link">Blog</a></li>
+      <li><a href="#" data-page="about" class="nav-link">About</a></li>
+      <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+      <!-- Mobile only -->
+      <li class="mobile-only"><a href="#" data-page="admin" class="nav-link">⚙ Admin</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <!-- Search -->
+      <div class="nav-search-wrap">
+        <input type="text" id="navSearch" placeholder="Search AI content..." class="nav-search-input"/>
+        <button class="nav-search-btn" onclick="triggerSearch()">🔍</button>
+      </div>
+      <!-- Theme -->
+      <button class="btn-theme" id="themeToggle">🌙</button>
+      <!-- Admin icon desktop -->
+      <a href="#" data-page="admin" class="btn-admin desktop-only" title="Admin Panel">⚙</a>
+      <!-- 3-dot for tablet -->
+      <div class="three-dot-wrap tablet-show">
+        <button class="three-dot-btn" id="threeDotBtn">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="three-dot-menu" id="threeDotMenu">
+          <a href="#" data-page="home">🏠 Home</a>
+          <a href="#" data-page="gallery">🖼 Gallery</a>
+          <a href="#" data-page="blog">📝 Blog</a>
+          <a href="#" data-page="about">ℹ About</a>
+          <a href="#" data-page="contact">📧 Contact</a>
+          <a href="#" data-page="admin">⚙ Admin</a>
+        </div>
+      </div>
+      <!-- Hamburger mobile -->
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     PAGE: HOME
+══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="badge-pulse"></span>
+        AI Influencer &nbsp;·&nbsp; Digital Creator &nbsp;·&nbsp; Daily AI Insights
+      </div>
+      <h1 class="hero-title">
+        Explore the<br>
+        <span class="hero-title-grad">Future of AI</span>
+      </h1>
+      <p class="hero-desc">Daily AI art, tools, insights & more. Curated by TechAura.ai — your premier destination for everything artificial intelligence.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" data-page="gallery">Explore Gallery →</button>
+        <button class="btn-outline" data-page="blog">Read Insights</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hs-item"><span class="hs-n" id="totalPosts">8</span><span class="hs-l">AI Posts</span></div>
+        <div class="hs-divider"></div>
+        <div class="hs-item"><span class="hs-n">50K+</span><span class="hs-l">Monthly Views</span></div>
+        <div class="hs-divider"></div>
+        <div class="hs-item"><span class="hs-n">Daily</span><span class="hs-l">Updates</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">🔥 Trending Now</div>
+        <h2>What's Hot Today</h2>
+        <a href="#" data-page="gallery" class="view-all">View All →</a>
+      </div>
+      <div class="trending-grid" id="trendingGrid"></div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section class="section sec-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">⭐ Featured</div>
+        <h2>Editor's Picks</h2>
+        <a href="#" data-page="gallery" class="view-all">See More →</a>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="nl-icon">📡</div>
+        <h2>Stay Ahead of AI</h2>
+        <p>Get daily AI art, tools & insights delivered to your inbox. Join 5,000+ AI enthusiasts.</p>
+        <form class="nl-form" id="nlForm" onsubmit="subscribeNewsletter(event)">
+          <input type="email" placeholder="Enter your email address..." required/>
+          <button type="submit" class="btn-primary">Subscribe Free →</button>
+        </form>
+        <p class="nl-note">No spam. Unsubscribe anytime. 100% free.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">📂 Explore</div>
+        <h2>Browse by Category</h2>
+      </div>
+      <div class="cats-grid">
+        <div class="cat-card" onclick="navigateTo('gallery','AI Art')">
+          <div class="cc-icon">🎨</div>
+          <h3>AI Art</h3>
+          <p>Stunning AI-generated artwork, illustrations & digital creations</p>
+          <span class="cc-count" id="artCount">0 posts</span>
+        </div>
+        <div class="cat-card" onclick="navigateTo('gallery','AI Tools')">
+          <div class="cc-icon">🛠</div>
+          <h3>AI Tools</h3>
+          <p>Reviews, comparisons & guides for the best AI tools available</p>
+          <span class="cc-count" id="toolsCount">0 posts</span>
+        </div>
+        <div class="cat-card" onclick="navigateTo('gallery','AI Insights')">
+          <div class="cc-icon">💡</div>
+          <h3>AI Insights</h3>
+          <p>Deep dives, analysis & trends shaping the future of AI</p>
+          <span class="cc-count" id="insightsCount">0 posts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Affiliate / Tools Banner -->
+  <section class="section sec-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">🔗 Recommended</div>
+        <h2>AI Tools We Love</h2>
+        <p class="section-sub">Hand-picked tools we actually use. Some links are affiliate links.</p>
+      </div>
+      <div class="tools-affiliate-grid">
+        <div class="ta-card">
+          <div class="ta-icon">🤖</div>
+          <h3>ChatGPT Plus</h3>
+          <p>Best AI assistant for writing, coding & analysis</p>
+          <a href="https://chat.openai.com" target="_blank" rel="noopener" class="ta-btn">Try Free →</a>
+        </div>
+        <div class="ta-card">
+          <div class="ta-icon">🖼</div>
+          <h3>Midjourney</h3>
+          <p>Best AI image generator for stunning visuals</p>
+          <a href="https://midjourney.com" target="_blank" rel="noopener" class="ta-btn">Try Now →</a>
+        </div>
+        <div class="ta-card">
+          <div class="ta-icon">🎨</div>
+          <h3>Canva AI</h3>
+          <p>Design anything with AI-powered creative tools</p>
+          <a href="https://canva.com" target="_blank" rel="noopener" class="ta-btn">Try Free →</a>
+        </div>
+        <div class="ta-card">
+          <div class="ta-icon">📹</div>
+          <h3>InVideo AI</h3>
+          <p>Turn text into professional AI videos instantly</p>
+          <a href="https://invideo.io" target="_blank" rel="noopener" class="ta-btn">Try Free →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gumroad CTA -->
+  <section class="gumroad-section">
+    <div class="container">
+      <div class="gumroad-box">
+        <div class="gb-badge">🛍 Digital Products</div>
+        <h2>Get Our Premium AI Resources</h2>
+        <p>AI prompt packs, templates, and guides to supercharge your AI journey.</p>
+        <a href="https://techaura.gumroad.com" target="_blank" rel="noopener" class="btn-primary btn-lg">Shop on Gumroad →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: GALLERY
+══════════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-tag">🖼 Gallery</div>
+      <h1>AI Content <span class="grad-text">Gallery</span></h1>
+      <p>Explore our complete collection of AI art, tools reviews & insights</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <!-- Filter + Search -->
+      <div class="gallery-controls">
+        <div class="filter-tabs" id="galleryFilter">
+          <button class="f-tab active" data-cat="All">All</button>
+          <button class="f-tab" data-cat="AI Art">🎨 AI Art</button>
+          <button class="f-tab" data-cat="AI Tools">🛠 AI Tools</button>
+          <button class="f-tab" data-cat="AI Insights">💡 AI Insights</button>
+        </div>
+        <div class="gallery-search-wrap">
+          <input type="text" id="gallerySearch" placeholder="🔍 Search posts..."/>
+          <select id="gallerySort">
+            <option value="date">Latest</option>
+            <option value="views">Most Viewed</option>
+            <option value="likes">Most Liked</option>
+          </select>
+        </div>
+      </div>
+      <!-- Masonry Grid -->
+      <div class="masonry-grid" id="galleryGrid"></div>
+      <div class="no-results hidden" id="noResults">
+        <div style="font-size:3rem">🔍</div>
+        <h3>No posts found</h3>
+        <p>Try a different search term or category.</p>
+      </div>
+      <!-- Pinterest CSV Export -->
+      <div class="export-bar">
+        <button class="btn-export" onclick="exportCSV()">📌 Export for Pinterest (CSV)</button>
+        <span class="export-note">Bulk upload ready format</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: BLOG
+══════════════════════════════ -->
+<div class="page" id="page-blog">
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-tag">📝 Blog</div>
+      <h1>AI <span class="grad-text">Insights</span></h1>
+      <p>Deep dives, analysis, and trends from the world of artificial intelligence</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="blog-filter-bar">
+        <button class="f-tab active" data-blog="all">All Posts</button>
+        <button class="f-tab" data-blog="AI Tools">AI Tools</button>
+        <button class="f-tab" data-blog="AI Insights">AI Insights</button>
+        <button class="f-tab" data-blog="AI Art">AI Art</button>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-tag">ℹ About</div>
+      <h1>About <span class="grad-text">TechAura.ai</span></h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-main">
+          <h2>We Are an AI-Powered Digital Creator</h2>
+          <p class="about-lead">TechAura.ai is a fully AI-native content brand — every piece of art, insight, and tool review you see here is created using artificial intelligence. We exist to showcase what's possible with AI creativity.</p>
+          <p>Founded in 2025, TechAura.ai publishes daily AI art, tool comparisons, and insights that help thousands of AI enthusiasts stay ahead of the curve. Our content is 100% transparent — we are an AI creator, not a human pretending to be one.</p>
+          <p>We believe AI creativity deserves its own spotlight. Rather than AI being a secret tool behind human content, TechAura.ai proudly showcases AI as the creator itself — opening new conversations about art, creativity, and the future of content.</p>
+          <div class="about-stats">
+            <div class="as-item"><span>50K+</span><em>Monthly Visitors</em></div>
+            <div class="as-item"><span>500+</span><em>AI Posts</em></div>
+            <div class="as-item"><span>Daily</span><em>New Content</em></div>
+            <div class="as-item"><span>100%</span><em>AI Created</em></div>
+          </div>
+          <h3>What We Create</h3>
+          <ul class="about-list">
+            <li>🎨 AI-generated art across multiple styles and genres</li>
+            <li>🛠 Honest reviews and comparisons of AI tools</li>
+            <li>💡 Analysis and insights on AI trends and news</li>
+            <li>📌 Pinterest-optimized content for maximum reach</li>
+            <li>📦 Premium AI resources and prompt packs on Gumroad</li>
+          </ul>
+          <h3>Transparency Statement</h3>
+          <div class="about-callout">
+            <p>All content on TechAura.ai is created using AI tools. We clearly label affiliate links. We never claim to be human. Our AI Influencer persona is an experiment in AI-native content creation — part art project, part business, part cultural commentary on the future of creativity.</p>
+          </div>
+        </div>
+        <div class="about-sidebar">
+          <div class="about-brand-card">
+            <div class="abc-logo">TECH<span>AURA</span><em>.ai</em></div>
+            <p class="abc-tagline">AI Influencer 🚀</p>
+            <p class="abc-desc">Daily AI insights & more</p>
+            <div class="abc-socials">
+              <a href="https://pinterest.com/techaura" target="_blank" class="abs-btn">Pinterest</a>
+              <a href="https://instagram.com/techaura.ai" target="_blank" class="abs-btn">Instagram</a>
+              <a href="https://twitter.com/techauraaai" target="_blank" class="abs-btn">Twitter</a>
+            </div>
+          </div>
+          <div class="about-tools-used">
+            <h4>Built With AI</h4>
+            <div class="atu-list">
+              <span>Midjourney</span><span>ChatGPT</span><span>Claude</span>
+              <span>Canva AI</span><span>ElevenLabs</span><span>DALL-E</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-tag">📧 Contact</div>
+      <h1>Get in <span class="grad-text">Touch</span></h1>
+      <p>Collaborations, sponsorships, and business inquiries</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h2>Work With TechAura.ai</h2>
+          <p>Interested in partnering with one of the fastest-growing AI content brands? We're open to collaborations, sponsored posts, tool reviews, and affiliate partnerships.</p>
+          <div class="ci-items">
+            <div class="ci-item"><div class="ci-icon">📧</div><div><strong>Email</strong><p>hello@techaura.ai</p></div></div>
+            <div class="ci-item"><div class="ci-icon">📌</div><div><strong>Pinterest</strong><p>pinterest.com/techaura</p></div></div>
+            <div class="ci-item"><div class="ci-icon">📸</div><div><strong>Instagram</strong><p>@techaura.ai</p></div></div>
+            <div class="ci-item"><div class="ci-icon">🐦</div><div><strong>Twitter</strong><p>@techauraaai</p></div></div>
+          </div>
+          <div class="collab-types">
+            <h4>We Accept:</h4>
+            <div class="ct-tags">
+              <span>✅ Sponsored Posts</span>
+              <span>✅ Tool Reviews</span>
+              <span>✅ Affiliate Partnerships</span>
+              <span>✅ Content Collaborations</span>
+              <span>✅ Brand Features</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <h2>Send a Message</h2>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="fg"><label>Name *</label><input type="text" name="name" placeholder="Your name" required/><span class="ferr"></span></div>
+              <div class="fg"><label>Email *</label><input type="email" name="email" placeholder="your@email.com" required/><span class="ferr"></span></div>
+            </div>
+            <div class="fg"><label>Inquiry Type *</label>
+              <select name="type" required>
+                <option value="">Select...</option>
+                <option>Sponsorship</option>
+                <option>Tool Review</option>
+                <option>Affiliate Partnership</option>
+                <option>Content Collaboration</option>
+                <option>General Inquiry</option>
+              </select>
+              <span class="ferr"></span>
+            </div>
+            <div class="fg"><label>Budget (Optional)</label>
+              <select name="budget">
+                <option>Under $100</option>
+                <option>$100–$500</option>
+                <option>$500–$1,000</option>
+                <option>$1,000+</option>
+              </select>
+            </div>
+            <div class="fg"><label>Message *</label><textarea name="msg" rows="5" placeholder="Tell us about your project..." required></textarea><span class="ferr"></span></div>
+            <button type="submit" class="btn-primary w100">Send Message →</button>
+            <div id="contactSuccess" class="form-ok">✓ Message sent! We'll respond within 24 hours.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: ADMIN
+══════════════════════════════ -->
+<div class="page" id="page-admin">
+  <!-- Login Gate -->
+  <div id="adminLogin" class="admin-login">
+    <div class="al-box">
+      <div class="al-logo">TECH<span>AURA</span><em>.ai</em></div>
+      <h2>Admin Panel</h2>
+      <p>Enter password to continue</p>
+      <form onsubmit="adminLogin(event)">
+        <div class="fg"><input type="password" id="adminPass" placeholder="Password" required/></div>
+        <button type="submit" class="btn-primary w100">Enter Panel →</button>
+      </form>
+      <p id="loginError" class="login-error hidden">Incorrect password. Try again.</p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-header">
+      <div class="ah-logo">⚙ Admin Panel</div>
+      <div class="ah-stats">
+        <span id="adminTotalPosts">0 Posts</span>
+        <span id="adminTotalViews">0 Views</span>
+        <span id="adminTotalLikes">0 Likes</span>
+      </div>
+      <button class="btn-outline" onclick="adminLogout()">Logout</button>
+    </div>
+    <div class="admin-body">
+      <!-- Add / Edit Post Form -->
+      <div class="admin-card">
+        <h3 id="formTitle">➕ Add New Post</h3>
+        <form id="postForm" class="post-form">
+          <input type="hidden" id="editId"/>
+          <div class="form-row">
+            <div class="fg"><label>Title *</label><input type="text" id="pTitle" placeholder="Post title..." required/></div>
+            <div class="fg"><label>Category *</label>
+              <select id="pCategory">
+                <option>AI Art</option>
+                <option>AI Tools</option>
+                <option>AI Insights</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label>Description *</label><textarea id="pDesc" rows="3" placeholder="Post description..." required></textarea></div>
+          <div class="form-row">
+            <div class="fg"><label>Image URL *</label><input type="url" id="pImage" placeholder="https://..."/></div>
+            <div class="fg"><label>Thumbnail URL</label><input type="url" id="pThumb" placeholder="https://..."/></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Download URL</label><input type="url" id="pDownload" placeholder="https://... (optional)"/></div>
+            <div class="fg"><label>Affiliate Link</label><input type="url" id="pAffiliate" placeholder="https://... (optional)"/></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Gumroad Link</label><input type="url" id="pGumroad" placeholder="https://... (optional)"/></div>
+            <div class="fg"><label>Pinterest Board</label><input type="text" id="pBoard" placeholder="Board name..."/></div>
+          </div>
+          <div class="fg"><label>Tags (comma separated)</label><input type="text" id="pTags" placeholder="#AIArt, #TechAura, #GenerativeArt"/></div>
+          <div class="fg"><label>SEO Description</label><input type="text" id="pSeoDesc" placeholder="Meta description (155 chars max)"/></div>
+          <div class="form-checks">
+            <label class="check-label"><input type="checkbox" id="pFeatured"/> Featured</label>
+            <label class="check-label"><input type="checkbox" id="pTrending"/> Trending</label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" onclick="savePost(event)">💾 Save Post</button>
+            <button type="button" class="btn-outline" onclick="clearForm()">✕ Clear</button>
+          </div>
+        </form>
+        <!-- Pinterest CSV Bulk Input -->
+        <div class="bulk-section">
+          <h4>📌 Bulk Add from Pinterest CSV</h4>
+          <p>Paste your Pinterest CSV data (Title, Image URL, Board, Description, Link, Date, Keywords)</p>
+          <textarea id="csvInput" rows="5" placeholder="Title,Media URL,Pinterest board,Thumbnail,Description,Link,Publish date,Keywords"></textarea>
+          <button class="btn-outline" onclick="importCSV()">Import CSV →</button>
+        </div>
+      </div>
+      <!-- Posts Manager -->
+      <div class="admin-card">
+        <div class="admin-posts-header">
+          <h3>📋 All Posts</h3>
+          <input type="text" id="adminSearch" placeholder="Search posts..." oninput="filterAdminPosts(this.value)"/>
+        </div>
+        <div id="adminPostsList"></div>
+      </div>
+      <!-- Pinterest Export -->
+      <div class="admin-card">
+        <h3>📌 Pinterest Export</h3>
+        <p>Export all posts in Pinterest bulk upload format</p>
+        <button class="btn-primary" onclick="exportCSV()">Download CSV →</button>
+        <div id="csvPreview" class="csv-preview hidden"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">TECH<span>AURA</span><em>.ai</em></div>
+        <p>AI Influencer | Digital Creator<br>Daily AI insights & more 🚀</p>
+        <div class="footer-socials">
+          <a href="https://pinterest.com/techaura" target="_blank" class="fsoc" title="Pinterest">📌</a>
+          <a href="https://instagram.com/techaura.ai" target="_blank" class="fsoc" title="Instagram">📸</a>
+          <a href="https://twitter.com/techauraaai" target="_blank" class="fsoc" title="Twitter">🐦</a>
+          <a href="https://techaura.gumroad.com" target="_blank" class="fsoc" title="Gumroad">🛍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="gallery">Gallery</a>
+        <a href="#" data-page="blog">Blog</a>
+        <a href="#" data-page="about">About</a>
+        <a href="#" data-page="contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="#" onclick="navigateTo('gallery','AI Art')">AI Art</a>
+        <a href="#" onclick="navigateTo('gallery','AI Tools')">AI Tools</a>
+        <a href="#" onclick="navigateTo('gallery','AI Insights')">AI Insights</a>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="https://techaura.gumroad.com" target="_blank">Gumroad Shop</a>
+        <a href="#" data-page="contact">Sponsorship</a>
+        <a href="#" data-page="contact">Collaborate</a>
+        <a href="#" data-page="about">Transparency</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TechAura.ai — AI-Generated Content. All Rights Reserved.</p>
+      <p>Disclosure: Some links are affiliate links. All content is created using AI tools.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════
+     POST DETAIL MODAL
+══════════════════════════════ -->
+<div class="modal-ov" id="postModal" onclick="closePostModal(event)">
+  <div class="modal-box" id="postModalContent">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="postModalBody" style="display: flex;"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<!-- Scroll Top -->
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
